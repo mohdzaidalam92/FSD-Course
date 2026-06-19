@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <title>Overlap images</title>
+    <style>
+        .box{
+            position: absolute;
+            height: 200px;
+            width:200px ;
+            display: flex;
+            justify-content:center;
+        }
+        .image1{
+            
+            z-index: 1;
+            top: 100px;
+            left: 100px;
+
+        }
+        .image2{
+            
+            z-index: 2;
+            top: 130px;
+            left: 130px;
+        }
+        .image3{
+            z-index: 3;
+            top: 50px;
+            left:52px;
+        }
+            
+        
+    </style>
+</head>
+<body>
+    <div class="box image1">
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/057/068/323/small/single-fresh-red-strawberry-on-table-green-background-food-fruit-sweet-macro-juicy-plant-image-photo.jpg" alt="some image">
+    </div>
+    <div class="box image2"><img src="https://static.vecteezy.com/system/resources/thumbnails/057/068/323/small/single-fresh-red-strawberry-on-table-green-background-food-fruit-sweet-macro-juicy-plant-image-photo.jpg" alt="some random image"</div>
+    <div class="box image3"><img src="https://static.vecteezy.com/system/resources/thumbnails/057/068/323/small/single-fresh-red-strawberry-on-table-green-background-food-fruit-sweet-macro-juicy-plant-image-photo.jpg"</div>
+</body>
+</html>
