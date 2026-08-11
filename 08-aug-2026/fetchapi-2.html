@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #101010;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .dashboard {
+            width: 90%;
+            max-width: 900px;
+            margin: 50px auto;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            margin-top: -55px;
+            margin-bottom: 30px;
+            background: #101010;
+            width: fit-content;
+            padding: 0 15px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: transparent;
+            color: white;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            padding: 15px 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #222;
+        }
+
+        .data-container {
+            border: 2px solid #3da9ff;
+            border-radius: 25px;
+            padding: 15px;
+        }
+
+        .card {
+            border: 2px solid #3da9ff;
+            border-radius: 25px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .card:last-child {
+            margin-bottom: 0;
+        }
+
+        .card h2 {
+            color: #4daeff;
+            font-size: 18px;
+            margin: 0 0 15px;
+        }
+
+        .count {
+            font-size: 40px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .status {
+            text-align: center;
+            margin-top: 20px;
+            color: #aaa;
+        }
+
+        .error {
+            color: #ff5c5c;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard {
+                width: 95%;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .count {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <h1>Admin Dashboard</h1>
+
+        <div class="header">
+            <button id="loadBtn">
+                Load Dashboard Data
+            </button>
+        </div>
+
+        <div class="data-container">
+
+            <!-- Users -->
+            <div class="card">
+                <h2>Users: <span id="userCount">-</span></h2>
+                <div class="count" id="users">
+                    -
+                </div>
+            </div>
+
+            <!-- Products -->
+            <div class="card">
+                <h2>Products: <span id="productCount">-</span></h2>
+                <div class="count" id="products">
+                    -
+                </div>
+            </div>
+
+            <!-- Posts -->
+            <div class="card">
+                <h2>Posts: <span id="postCount">-</span></h2>
+                <div class="count" id="posts">
+                    -
+                </div>
+            </div>
+
+        </div>
+
+        <div id="status" class="status">
+            Click "Load Dashboard Data"
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // API URLs
+        const API = {
+            users: "https://jsonplaceholder.typicode.com/users",
+            posts: "https://jsonplaceholder.typicode.com/posts",
+            products: "https://fakestoreapi.com/products"
+        };
+
+
+        // Get elements from HTML
+        const loadBtn = document.getElementById("loadBtn");
+
+        const usersElement = document.getElementById("users");
+        const productsElement = document.getElementById("products");
+        const postsElement = document.getElementById("posts");
+
+        const userCountElement = document.getElementById("userCount");
+        const productCountElement = document.getElementById("productCount");
+        const postCountElement = document.getElementById("postCount");
+
+        const statusElement = document.getElementById("status");
+
+
+        // Load dashboard data
+        async function loadDashboardData() {
+
+            try {
+
+                statusElement.textContent = "Loading data...";
+                statusElement.classList.remove("error");
+
+                loadBtn.disabled = true;
+                loadBtn.textContent = "Loading...";
+
+
+                // Call all APIs at the same time
+                const [usersResponse, productsResponse, postsResponse] =
+                    await Promise.all([
+                        fetch(API.users),
+                        fetch(API.products),
+                        fetch(API.posts)
+                    ]);
+
+
+                // Check if API requests were successful
+                if (!usersResponse.ok ||
+                    !productsResponse.ok ||
+                    !postsResponse.ok) {
+
+                    throw new Error("Failed to fetch API data");
+                }
+
+
+                // Convert responses to JSON
+                const users = await usersResponse.json();
+                const products = await productsResponse.json();
+                const posts = await postsResponse.json();
+
+
+                // Get counts
+                const userCount = users.length;
+                const productCount = products.length;
+                const postCount = posts.length;
+
+
+                // Display counts
+                usersElement.textContent = userCount;
+                productsElement.textContent = productCount;
+                postsElement.textContent = postCount;
+
+
+                // Also display counts in headings
+                userCountElement.textContent = userCount;
+                productCountElement.textContent = productCount;
+                postCountElement.textContent = postCount;
+
+
+                statusElement.textContent =
+                    "Dashboard data loaded successfully";
+
+
+            } catch (error) {
+
+                console.error(error);
+
+                statusElement.textContent =
+                    "Error loading dashboard data";
+
+                statusElement.classList.add("error");
+
+            } finally {
+
+                loadBtn.disabled = false;
+                loadBtn.textContent = "Load Dashboard Data";
+            }
+        }
+
+
+        // Button click
+        loadBtn.addEventListener("click", loadDashboardData);
+
+    </script>
+
+</body>
+</html>
